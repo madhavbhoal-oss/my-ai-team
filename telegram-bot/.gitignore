@@ -1,0 +1,4 @@
+settings.json
+memory.json
+*.tmp
+__pycache__/

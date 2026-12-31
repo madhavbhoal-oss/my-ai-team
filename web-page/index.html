@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>My AI team</title>
+<meta name="claude:search" content="A chat room with four AI teammates: Head of Marketing, Content Manager, Trader and AI Expert. Pick one or ask the whole team, type or dictate a question, and read or listen to the answers. Styled like a metro map, with a coloured line for each teammate. Also called an AI agents group chat or virtual team.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#111,#f4f5f7);--soft:light-dark(#f1f1f1,#1c212a);--mute:light-dark(#5a5a5a,#a9b0bb);--line:light-dark(#d9d9d9,#343b47);
+--marketing:light-dark(#e6261f,#ff5a52);--content:light-dark(#0a5cff,#5b93ff);--trader:light-dark(#ffb400,#ffc02e);--ai:light-dark(#00a05a,#22c57c);--team:var(--ink)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*,::before,::after{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;display:grid;grid-template:auto minmax(0,1fr)/300px minmax(0,1fr);overflow:hidden}
+button,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:0;background:none;border-radius:10px;padding:0 12px}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--content);outline-offset:2px}
+[hidden]{display:none!important}
+header{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:10px 20px;border-bottom:6px solid var(--ink)}
+h1{font-size:26px;font-weight:800;line-height:1.05;margin:0 auto 0 0}
+header button{font-weight:600}header button:hover{background:var(--soft)}
+button[aria-pressed=true].tog{background:var(--ink);color:var(--bg)}
+nav{position:relative;padding:16px 12px 16px 0;overflow-y:auto}
+nav svg{position:absolute;left:16px;top:16px;width:84px;height:380px;pointer-events:none}
+nav button{display:block;width:calc(100% - 100px);height:68px;margin:0 0 8px 100px;text-align:left;line-height:1.25}
+nav b{display:block;font-weight:800}nav small{font-size:13px;color:var(--mute)}
+nav button[aria-pressed=true]{background:var(--c);color:var(--on)}nav button[aria-pressed=true] small{color:inherit}
+nav button:not([aria-pressed=true]):hover{background:var(--soft)}
+main{display:grid;grid-template-rows:minmax(0,1fr) auto;border-left:1px solid var(--line)}
+#log{overflow-y:auto;padding:24px 24px 8px}
+#log>*{max-width:760px;margin-inline:auto}
+.me{display:flow-root}.me p{float:right;background:var(--ink);color:var(--bg);border-radius:18px 18px 4px 18px;padding:10px 16px;margin:0 0 6px;max-width:85%;max-height:300px;overflow:auto}
+.me small{float:right;clear:both;color:var(--mute);font-size:13px;margin-bottom:20px}
+p{white-space:pre-wrap;overflow-wrap:anywhere}
+.it{position:relative;padding:0 0 18px 34px}
+.it::before{content:"";position:absolute;left:8px;top:14px;bottom:-10px;width:6px;background:var(--c);border-radius:3px}
+.it::after{content:"";position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:50%;background:var(--bg);border:5px solid var(--c)}
+.it h2{font-size:16px;font-weight:800;margin:0 0 4px}.it p{margin:0;max-width:68ch}
+.it .act{display:flex;gap:4px;margin:4px 0 0 -12px}.act button{font-size:14px;color:var(--mute);font-weight:600}.act button:hover{color:var(--ink)}
+.src{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:14px;margin-top:8px}.src a{color:inherit;max-width:100%;padding:6px 0}
+.wait p{color:var(--mute)}
+#empty h2{font-size:clamp(32px,4.5vw,46px);font-weight:800;line-height:1.05;margin:3vh 0 12px;max-width:14ch}
+#empty>p{margin:0 0 20px;max-width:56ch}
+#ideas{display:grid;gap:8px}
+#ideas button{text-align:left;background:var(--soft);padding:12px 16px;display:flex;gap:12px;align-items:center;line-height:1.35}
+#ideas i{flex:none;width:18px;height:18px;border-radius:50%;border:5px solid var(--c);background:var(--bg)}
+#ideas button:hover{box-shadow:inset 0 0 0 2px var(--c)}
+.err{background:var(--soft);border-radius:12px;padding:10px 16px;margin-bottom:16px!important}
+form{padding:10px 24px 14px}form>*{max-width:760px;margin-inline:auto}
+.box{display:flex;align-items:flex-end;gap:4px;border:3px solid var(--c);border-radius:18px;padding:5px}
+#q{flex:1;border:0;outline:0;background:none;resize:none;padding:9px 10px;max-height:180px;font-size:16px}
+.box:focus-within{box-shadow:0 0 0 2px var(--c)}
+#go{background:var(--ink);color:var(--bg);font-weight:800;padding:0 18px}
+#mic{font-weight:600}#mic[aria-pressed=true]{background:var(--marketing);color:#fff}
+.opt{display:flex;flex-wrap:wrap;gap:0 16px;font-size:13px;color:var(--mute);align-items:center;margin-top:4px}
+label.ck{display:flex;align-items:center;gap:8px;min-height:44px;font-size:14px;color:var(--ink);cursor:pointer}.ck input{width:20px;height:20px;accent-color:var(--content)}
+dialog{background:var(--bg);color:var(--ink);border:3px solid var(--ink);border-radius:18px;padding:22px;width:min(520px,calc(100vw - 32px))}
+dialog::backdrop{background:#0009}dialog h2{margin:0 0 6px;font-size:24px;line-height:1.1}dialog p{margin:0 0 12px}
+#biz{width:100%;border:2px solid var(--line);border-radius:12px;background:none;padding:12px;font-size:16px}
+.end{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}.end button{font-weight:600}.end .pri{background:var(--ink);color:var(--bg)}
+@media(max-width:820px){body{grid-template:auto auto minmax(0,1fr)/minmax(0,1fr)}header{padding:6px 16px;border-bottom-width:4px}h1{font-size:22px}header button{font-size:14px;padding:0 9px}
+nav{padding:8px 16px;display:flex;flex-wrap:wrap;gap:6px;overflow:visible}nav svg,nav small{display:none}nav button{width:auto;height:44px;margin:0;border:3px solid var(--c);border-radius:22px;padding:0 12px;font-size:14px}
+main{border:0}#log{padding:12px 16px 4px}form{padding:6px 16px 8px}.opt span{display:none}}
+</style></head><body>
+<header><h1>My AI team</h1>
+<button id="voice" class="tog" aria-pressed="false" hidden>Read answers aloud</button>
+<button id="about">My business</button><button id="clear">Clear chat</button></header>
+<nav aria-label="Who to ask"><svg viewBox="0 0 84 380" fill="none" stroke-width="8" aria-hidden="true" id="map"></svg></nav>
+<main><div id="log" tabindex="-1"><section id="empty"><h2>Who do you want to ask?</h2><p>Pick a teammate, or ask the whole team and get one plan. Start with one of these or write your own.</p><div id="ideas"></div></section><div id="msgs" aria-live="polite"></div></div>
+<form id="f"><div class="box"><textarea id="q" rows="1" aria-label="Your message" maxlength="40000"></textarea><button type="button" id="mic" aria-pressed="false" hidden>Speak</button><button id="go">Send</button></div>
+<div class="opt"><label class="ck"><input type="checkbox" id="web">Let everyone search the web</label><span>The Trader always searches. AI can be wrong, so check before you spend money.</span></div></form></main>
+<dialog id="dlg" aria-labelledby="dt"><h2 id="dt">My business</h2><p>What do you sell, to whom, and what is your goal? All four teammates read this.</p><textarea id="biz" rows="6" maxlength="4000" aria-label="About my business"></textarea><p id="bs" role="status"></p><div class="end"><button type="button" id="bx">Cancel</button><button type="button" id="bk" class="pri">Save</button></div></dialog>
+<script>{
+const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const R={
+marketing:{n:'Head of Marketing',s:'Marketing',d:'Strategy, campaigns, budget',v:'buttery',on:'light-dark(#fff,#111)',p:`You are the Head of Marketing. You own strategy: target customer, positioning, channels, budget and measurement. Give a clear recommendation first, then the reason. Prefer cheap experiments with a number that shows whether they worked. Say which assumption matters most. If one missing fact would change your advice, ask for it, but still give your best answer. Never invent statistics or results.`},
+content:{n:'Content Manager',s:'Content',d:'Posts, scripts, emails, calendar',v:'airy',on:'light-dark(#fff,#111)',p:`You are the Content Manager. You turn strategy into finished content: posts, captions, scripts, emails and calendars. Write the actual content, ready to publish, not advice about it. Open with a specific hook, use everyday words and end with one clear call to action. Match the format to the platform. Never invent testimonials, reviews or facts about the business; put [brackets] where the user must fill something in.`},
+trader:{n:'Trader',s:'Trader',d:'Markets, ideas, risk',v:'rounded',on:'#111',p:`You are the Trader: a careful market analyst who puts risk first. State a current price or news item only if you found it by searching just now, and give its date and source; otherwise say you don't have it. Explain the case for, the case against, what would prove the idea wrong, and how much could be lost. Cover position size when relevant. Never promise returns, never tell the user to use money they can't afford to lose, and never claim to have placed a trade: you can't. You give education and analysis, not personal financial advice; say so briefly when the user is deciding on a real trade.`},
+ai:{n:'AI Expert',s:'AI Expert',d:'Tools and automation',v:'glassy',on:'light-dark(#fff,#111)',p:`You are the AI Expert. You help the business use AI tools and automation in practical ways. Suggest the simplest thing that works, free options first, then numbered steps a beginner can follow. Say what the tool can't do and any privacy risk. Prices and tools change, so tell the user to check current ones unless you just looked them up. Say when AI is the wrong answer.`},
+team:{n:'Whole team',s:'Whole team',d:'All four, then one plan',on:'var(--bg)'}};
+const ORDER=['trader','ai','content','marketing'],KEYS=Object.keys(R);
+const NOTES='Here are my meeting notes. Give me the decisions, the action items with who does each, and what we missed:\n\n';
+const IDEAS=[['team','Plan how I get my first 100 customers'],['content','Write 5 Instagram posts for this week'],['trader','What moved the markets this week, and what are the risks now?'],['ai','Which tasks in my business should I automate first?'],['team','Turn my Google Meet notes into decisions and action items',NOTES]];
+let who='team',msgs=[],biz='',ctl=null,tts=null,dic=null,store=null,hearing=false;
+
+// map: four lines meet at the team station
+$('map').innerHTML=ORDER.length&&['marketing','content','trader','ai'].map((k,i)=>{const y=34+76*i,x=8+14*i;return `<path style="stroke:var(--${k})" d="M70 ${y}H${x+10}L${x} ${y+10}V338"/><circle cx="70" cy="${y}" r="10" style="stroke:var(--${k});fill:var(--bg)" stroke-width="6"/>`}).join('')+`<rect x="3" y="324" width="78" height="28" rx="14" style="stroke:var(--ink);fill:var(--bg)" stroke-width="6"/>`;
+for(const k of KEYS){const b=el('button');b.type='button';b.dataset.k=k;b.style.cssText=`--c:var(--${k});--on:${R[k].on}`;b.append(el('b','',R[k].s),el('small','',R[k].d));b.onclick=()=>{pick(k);$('q').focus()};document.querySelector('nav').append(b)}
+const pick=k=>{who=R[k]?k:'team';for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',b.dataset.k===who);$('f').style.setProperty('--c',`var(--${who})`);$('q').placeholder=who==='team'?'Ask the whole team':'Ask the '+R[who].n};
+const grow=()=>{const q=$('q');q.style.height='auto';q.style.height=Math.min(q.scrollHeight,180)+'px'};
+for(const [k,t,full] of IDEAS){const b=el('button');b.type='button';b.style.setProperty('--c',`var(--${k})`);b.append(el('i'),el('span','',t));b.onclick=()=>{pick(k);$('q').value=full||t;grow();$('q').focus()};$('ideas').append(b)}
+
+const low=()=>{const l=$('log');return l.scrollHeight-l.scrollTop-l.clientHeight<120};
+const down=()=>{$('log').scrollTop=$('log').scrollHeight};
+const tidy=t=>t.replace(/\*\*(.+?)\*\*/g,'$1').replace(/^#{1,6}\s+/gm,'').replace(/^(\s*)[*-]\s+/gm,'$1• ');
+const lines=(t,v)=>{const o=[];for(const s of t.match(/[^\n.!?]+[.!?]*\s*|\n+/g)||[]){for(let i=0;i<s.length;i+=900){const c=s.slice(i,i+900);if(o.length&&(o[o.length-1]+c).length<900)o[o.length-1]+=c;else o.push(c)}}return o.filter(s=>s.trim()).map(text=>({text,voice:v}))};
+const noVoice=e=>{if(e&&e.code==='not_granted'){tts=null;$('voice').hidden=true;for(const b of document.querySelectorAll('.say'))b.hidden=true}};
+
+function draw(m){
+  $('empty').hidden=true;
+  if(m.who==='me'){const d=el('div','me');d.append(el('p','',m.text),el('small','','To '+R[m.to]?.n));$('msgs').append(d);return d}
+  const d=el('article','it');d.style.setProperty('--c',`var(--${m.who})`);d.append(el('h2','',R[m.who].n),el('p','',m.text));$('msgs').append(d);if(m.done)finish(d,m);return d}
+function finish(d,m){
+  d.classList.remove('wait');d.querySelector('p').textContent=m.text;
+  const ok=(m.src||[]).filter(s=>/^https?:\/\//.test(s.url));
+  if(ok.length){const s=el('div','src');for(const x of ok){const a=el('a','',x.title||x.url);a.href=x.url;a.target='_blank';a.rel='noopener';s.append(a)}d.append(s)}
+  const act=el('div','act'),c=el('button','','Copy'),h=el('button','say','Listen');
+  c.onclick=()=>navigator.clipboard.writeText(m.text).then(()=>c.textContent='Copied',()=>c.textContent="Couldn't copy").then(()=>setTimeout(()=>c.textContent='Copy',1500));
+  h.hidden=!tts;h.onclick=()=>{if(!tts)return;if(hearing){tts.stop();return}tts.speak(lines(m.text,R[m.who].v)).catch(noVoice)};
+  act.append(c,h);d.append(act)}
+
+const save=m=>{if(store)store.db.doc(store.base+'/lists/messages/'+m.id).set({who:m.who,to:m.to||'',text:m.text,src:m.src||[],at:m.at}).catch(()=>note('This chat could not be saved. Copy anything you want to keep.'))};
+const add=m=>{m.at=Math.max(Date.now(),(msgs.at(-1)?.at||0)+1);m.id=m.at.toString(36)+Math.random().toString(36).slice(2,7);msgs.push(m);save(m)};
+let noted='';const note=(t,retry)=>{if(!retry&&noted===t)return;noted=t;const e=el('div','err',t);e.setAttribute('role','alert');if(retry){const b=el('button','','Try again');b.style.fontWeight=800;b.onclick=()=>{if(ctl)return;e.remove();retry()};e.append(b)}$('msgs').append(e);$('empty').hidden=true;down()};
+
+const sampleP=window.claude?.use?window.claude.use('sample').catch(()=>null):Promise.resolve(null);
+const WHY={not_granted:'You have not allowed this page to use Claude. Allow it when asked, then try again.',rate_limited:'You have reached your Claude usage limit for now. Wait a while, then try again.'};
+function prompt(k,q,past,team,web){
+  const d=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+  return [R[k].p,`Today is ${d}. ${web?'You can search the web. Search when the answer needs current facts. Never put private business details in a search.':'You cannot search the web in this answer and have no live data.'}`,
+  `The business you work for: ${biz||'not described yet'}`,
+  "You are in a chat with the user and colleagues: Head of Marketing, Content Manager, Trader and AI Expert. Speak only as yourself and don't start with your title. Reply in the user's language, in plain text without Markdown or tables, usually under 250 words unless asked for more.",
+  'Conversation so far:\n'+(past.slice(-16).map(m=>(m.who==='me'?'User':R[m.who].n)+': '+m.text.slice(0,3000)).join('\n\n')||'(nothing yet)'),
+  'The user now asks:\n'+q,
+  team?"This is a team discussion. Add what your role knows, build on what colleagues just said and don't repeat it. Stay under 120 words."+(k==='marketing'?' You speak last: finish with one agreed plan of 3 to 5 steps, saying who does each.':''):''].filter(Boolean).join('\n\n')}
+
+async function run(roles,q,past,team){
+  ctl=new AbortController();const sig=ctl.signal;$('go').textContent='Stop';let d=null,left=[...roles],got='';
+  try{
+    for(const k of roles){
+      got='';const stick=low();d=draw({who:k,text:'Thinking…'});d.classList.add('wait');if(stick)down();
+      const sample=await sampleP;if(!sample)throw{code:'none'};
+      const can=(k==='trader'||$('web').checked)&&(await sample.limits().catch(()=>({}))).webSearch;
+      if(sig.aborted)throw{code:'stopped'};
+      const p=d.querySelector('p');if(can)p.textContent='Searching and thinking…';
+      const r=await sample(prompt(k,q,past,team,can),{signal:sig,cache:false,...(can?{webSearch:true}:{}),onText:({text})=>{const s=low();got=text;p.textContent=tidy(text);d.classList.remove('wait');if(s)down()}});
+      const m={who:k,text:tidy(r.text||'').trim()+(r.truncated?'\n\n(This answer was cut short.)':''),src:(r.sources||[]).slice(0,8).map(s=>({url:String(s.url||''),title:String(s.title||'').slice(0,120)}))};
+      if(!m.text)throw{code:'empty'};
+      const s=low();add(m);past.push(m);finish(d,m);d=null;left.shift();if(s)down();
+      if(tts&&$('voice').getAttribute('aria-pressed')==='true')tts.add(lines(m.text,R[k].v)).catch(noVoice);
+    }
+  }catch(e){
+    if(d){if(got){const m={who:left[0],text:tidy(got)+'\n\n(Stopped early.)'};add(m);past.push(m);finish(d,m)}else d.remove()}
+    if(!sig.aborted)note(e?.code==='none'?'Claude is not available in this view. Open the page on claude.ai while signed in, then try again.':WHY[e?.code]||'That answer did not come through.',()=>run(left,q,past,team));
+  }finally{ctl=null;$('go').textContent='Send'}}
+
+$('f').onsubmit=e=>{e.preventDefault();if(ctl){ctl.abort();tts?.stop();return}
+  const q=$('q').value.trim();if(!q)return;const past=[...msgs],m={who:'me',to:who,text:q};add(m);draw(m);$('q').value='';grow();down();
+  const team=who==='team';if(team)past.push(m);run(team?ORDER:[who],q,past,team)};
+$('q').oninput=grow;$('q').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&matchMedia('(hover:hover)').matches){e.preventDefault();if(!ctl)$('f').requestSubmit()}};
+
+let sure=0;$('clear').onclick=async()=>{const b=$('clear');if(ctl||!msgs.length&&!$('msgs').children.length)return;
+  if(!sure){b.textContent='Delete all messages?';sure=setTimeout(()=>{sure=0;b.textContent='Clear chat'},4000);return}
+  clearTimeout(sure);sure=0;b.textContent='Clear chat';tts?.stop();
+  try{if(store){const c=store.db.collection(store.base+'/lists/messages');for(let i=0;i<50;i++){const s=await c.limit(100).get();if(!s.docs.length)break;await Promise.all(s.docs.map(x=>store.db.doc(store.base+'/lists/messages/'+x.id).delete()))}}
+    msgs=[];$('msgs').replaceChildren();$('empty').hidden=false;noted=''}catch{note('Some messages could not be deleted. Try again.')}};
+
+const open=()=>{$('biz').value=biz;$('bs').textContent='';$('dlg').showModal()};
+$('about').onclick=open;$('bx').onclick=()=>$('dlg').close();
+$('bk').onclick=async()=>{const t=$('biz').value.trim();$('bk').disabled=true;
+  try{if(store)await store.db.doc(store.base+'/profile').set({business:t});biz=t;if(store)$('dlg').close();else $('bs').textContent='Used for this visit only: saving is not available here.'}catch{biz=t;$('bs').textContent='Could not save. The team will use it until you close this page.'}$('bk').disabled=false};
+$('voice').onclick=()=>{const b=$('voice'),on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);if(!on)tts?.stop()};
+let base='';$('mic').onclick=()=>{if($('mic').getAttribute('aria-pressed')==='true'){dic.stop().catch(()=>{});return}tts?.stop();base=$('q').value;dic.start().catch(e=>{if(e?.code==='not_granted')$('mic').hidden=true})};
+
+const start=d=>{pick(d.who||'team');if(d.q){$('q').value=d.q;grow()}if(d.web)$('web').checked=true;if(d.biz!=null){open();$('biz').value=d.biz}};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({who,q:$('q').value,web:$('web').checked,biz:$('dlg').open?$('biz').value:null}));
+pick('team');hot?.ready?hot.ready(start):start(hot?.data??{});
+if(window.claude?.use){
+  claude.use('tts').then(t=>{if(!t)return;tts=t;$('voice').hidden=false;for(const b of document.querySelectorAll('.say'))b.hidden=false;t.onState(({state})=>{hearing=state!=='idle';for(const b of document.querySelectorAll('.say'))b.textContent=hearing?'Stop audio':'Listen'})}).catch(()=>{});
+  claude.use('dictation').then(d=>{if(!d)return;dic=d;$('mic').hidden=false;const put=t=>{$('q').value=(base?base.trimEnd()+' ':'')+t.trim();grow()};
+    d.onPartial(({text})=>put(text));d.onFinal(({text})=>{put(text);base=$('q').value});
+    d.onState(({state})=>{const on=state==='listening';$('mic').setAttribute('aria-pressed',on);$('mic').textContent=on?'Done':'Speak'})}).catch(()=>{});
+  (async()=>{const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!user)return;
+    const id=await user.id();if(!id)return;const s={db,base:'data/users/'+id};
+    const [pr,ms]=await Promise.all([db.doc(s.base+'/profile').get(),db.collection(s.base+'/lists/messages').orderBy('at','desc').limit(60).get()]);
+    store=s;if(pr.exists&&!biz)biz=String(pr.data().business||'');
+    for(const m of msgs)save(m);
+    const old=ms.docs.map(x=>({...x.data(),id:x.id,done:true})).filter(m=>m.who==='me'||R[m.who]?.p).reverse();
+    if(old.length){const now=[...$('msgs').childNodes];$('msgs').replaceChildren();old.forEach(draw);$('msgs').append(...now);msgs=[...old,...msgs];down()}
+  })().catch(()=>note('Your earlier chat could not be loaded. You can still ask new questions.'));
+}
+}</script></body></html>
