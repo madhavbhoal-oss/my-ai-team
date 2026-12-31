@@ -2,17 +2,23 @@
 
 Four AI teammates in one place: Head of Marketing, Content Manager, Trader and AI Expert. Ask one, or ask the whole team and get one plan.
 
-## Web page (easiest)
+## Website
 
-**[Open My AI team](https://claude.ai/artifact/PsbmETWjZVh9P9w7BBCDKp)** while signed in to Claude. No key or installation is needed.
+**https://madhavbhoal-oss.github.io/my-ai-team/** works once GitHub Pages is turned on for this repository (Settings > Pages > Deploy from a branch > `main`, `/docs`).
 
-The code is in [`web-page/index.html`](web-page/index.html). It answers only on claude.ai, because it uses Claude through your account there. Opened from GitHub Pages or your computer, it shows the design but can't reply. Changing the file here doesn't update the live page; ask Claude to update it.
+Each visitor adds their own free key from [Google AI Studio](https://aistudio.google.com/apikey). The key, chats and business details stay in that visitor's browser. Questions go to Google to be answered. The code is in [`docs`](docs), and changes pushed to `main` go live by themselves.
+
+## Claude version
+
+[My AI team on Claude](https://claude.ai/artifact/PsbmETWjZVh9P9w7BBCDKp) uses the owner's Claude account and needs no key. It is private to the owner. Its code is in [`web-page`](web-page); changing it here doesn't update that page.
 
 ## Telegram bot
 
 The code is in [`telegram-bot`](telegram-bot), with [setup steps](telegram-bot/README.md). It needs Python, a free Telegram bot token and a free Google AI key. It replies only while it is running on a computer.
 
 ## Keep these private
+
+Never put an AI key or bot token in this repository.
 
 The bot saves your token and key in `telegram-bot/settings.json` and chats in `memory.json`. Git ignores both files. Never upload them by hand.
 
